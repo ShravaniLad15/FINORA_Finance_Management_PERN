@@ -1,10 +1,10 @@
 # 💰 Finora – AI-Powered Personal Finance SaaS Platform
 
-Finora is a full-stack MERN-based Personal Finance SaaS Platform that helps users manage their finances effortlessly. It enables secure expense tracking, AI-powered receipt scanning, insightful analytics, recurring transactions, automated email reports, and CSV import/export—all through an intuitive and responsive interface.
+Finora is a full-stack **PERN-based (PostgreSQL, Express.js, React, Node.js)** Personal Finance SaaS Platform that helps users manage their finances effortlessly. Built with raw SQL (`node-postgres`) to demonstrate ACID transaction management and schema normalization, it enables secure expense tracking, AI-powered receipt scanning, insightful analytics, recurring transactions, automated email reports, and CSV import/export—all through an intuitive and responsive interface.
 
-🚀 **Live Demo:** [https://finora-shrav.vercel.app/]
+🚀 **Live Demo:** [[https://finora-shrav.vercel.app/](https://finora-shrav.vercel.app/)]
 
-📂 **Repository:** [https://github.com/ShravaniLad15/Finora-Finance-Management]
+📂 **Repository:** [[https://github.com/ShravaniLad15/Finora-Finance-Management](https://github.com/ShravaniLad15/Finora-Finance-Management)]
 
 ---
 
@@ -14,23 +14,23 @@ Finora is a full-stack MERN-based Personal Finance SaaS Platform that helps user
 
 * **JWT & Passport-based Authentication:** Secure user sessions and safe route routing.
 * **Secure Password Hashing:** Powered by `bcrypt` for user data protection.
-* **Protected Routes & User Isolation:** Users can only view, modify, or delete their own data.
+* **Protected Routes & User Isolation:** Users can only view, modify, or delete their own data enforced via parameterized queries.
 
 ### 💵 Transaction Management
 
-* **Income & Expense Tracking:** Effortlessly add, edit, view, and delete transactions.
-* **Bulk Operations:** Clean up logs quickly with bulk delete capabilities.
-* **Search, Filter & Pagination:** High-performance lookup using advanced server-side data manipulation.
+* **Income & Expense Tracking:** Effortlessly add, edit, view, and delete transactions backed by exact `NUMERIC(12,2)` precision.
+* **Bulk Operations & ACID Safety:** Clean up logs quickly with bulk delete capabilities wrapped inside database transaction blocks (`BEGIN`, `COMMIT`, `ROLLBACK`).
+* **Search, Filter & Pagination:** High-performance lookup using advanced server-side data manipulation and composite B-tree SQL indexes.
 * **CSV Data Engine:** Fully integrated CSV importer with custom column mapping tools.
 
 ### 🔄 Recurring Transactions & Automation
 
 * **Smart Automation:** Schedule recurring income/expense records dynamically.
-* **Automated Execution:** Powered by background `Node-Cron` jobs matching scheduled frequencies.
+* **Automated Execution:** Powered by background `Node-Cron` jobs executing raw SQL queries to log scheduled entries.
 
 ### 📊 Analytics & Reporting Dashboard
 
-* **Interactive Summaries:** Financial summary cards highlighting cash flow distributions.
+* **Interactive Summaries:** Financial summary cards highlighting cash flow distributions computed directly via SQL aggregations (`SUM`, `COUNT`, `DATE_TRUNC`).
 * **Data Visualization:** High-fidelity graphs mapping monthly trends and category-wise breakdowns via `Recharts`.
 * **Scheduled Email Reports:** Configure custom reporting preferences to receive automated financial breakdowns via email.
 
@@ -58,7 +58,7 @@ Finora is a full-stack MERN-based Personal Finance SaaS Platform that helps user
 ### Backend
 
 * **Runtime & Framework:** Node.js, Express.js
-* **Database:** MongoDB Atlas (Mongoose ODM)
+* **Database:** PostgreSQL (Raw SQL with `pg` / `node-postgres`)
 * **Auth & Security:** JWT, Passport.js, Bcrypt
 * **File Uploads:** Multer, Cloudinary
 * **Automation:** Node-Cron
@@ -76,17 +76,17 @@ Finora is a full-stack MERN-based Personal Finance SaaS Platform that helps user
                 User
                   │
                   ▼
-         React + TypeScript
+           React + TypeScript
                   │
           REST API Requests
                   │
                   ▼
-         Express.js + Node.js
+          Express.js + Node.js
           │      │      │      │
           │      │      │      │
           ▼      ▼      ▼      ▼
-       MongoDB Cloudinary Gemini AI Resend
-        Atlas    Images   Receipt  Emails
+      PostgreSQL Cloudinary Gemini AI Resend
+      (Raw SQL)   Images   Receipt  Emails
 
 ```
 
@@ -108,13 +108,13 @@ Finora/
 │
 ├── backend/                # Backend Express API
 │   ├── src/
-│   │   ├── config/         # Third-party service initializers (Cloudinary, Resend)
+│   │   ├── config/         # Database pool & third-party service initializers
 │   │   ├── controllers/    # API Request Handlers
 │   │   ├── crons/          # Background Automations & Scheduler Jobs
+│   │   ├── db/             # SQL Migration Scripts (schema.sql)
 │   │   ├── mailers/        # Transactional Email Layout Templates
-│   │   ├── models/         # MongoDB Mongoose schemas
 │   │   ├── routes/         # Express endpoint definitions
-│   │   └── services/       # Core Business Logics
+│   │   └── services/       # Core Business Logic & Raw SQL Queries
 │   └── package.json
 │
 └── README.md
@@ -133,7 +133,16 @@ cd finora
 
 ```
 
-### 2. Backend Setup
+### 2. Database Initialization
+
+Ensure PostgreSQL is running locally or obtain a cloud PostgreSQL connection string. Initialize the database schema:
+
+```bash
+psql -U your_postgres_user -d your_postgres_database -f backend/src/db/schema.sql
+
+```
+
+### 3. Backend Setup
 
 ```bash
 cd backend
@@ -145,12 +154,13 @@ Create a `.env` configuration template inside `/backend`:
 
 ```env
 PORT=8000
-DATABASE_URL=your_postgresql_connection_string
+DATABASE_URL=postgres://your_postgres_user:your_postgres_password@localhost:5432/your_postgres_database
 PGHOST=localhost
 PGPORT=5432
 PGUSER=your_postgres_user
 PGPASSWORD=your_postgres_password
 PGDATABASE=your_postgres_database
+
 JWT_SECRET=your_jwt_signing_key
 JWT_EXPIRES_IN=7d
 
@@ -172,7 +182,7 @@ npm run dev
 
 ```
 
-### 3. Frontend Setup
+### 4. Frontend Setup
 
 ```bash
 cd ../client
@@ -194,11 +204,13 @@ npm run dev
 
 ```
 
+---
+
 ## 👩‍💻 Author
 
 **Shravani Lad**
 
-* LinkedIn: [https://www.linkedin.com/in/shravani-lad-5b4a5822a/]
-* GitHub: [https://github.com/ShravaniLad15]
+* LinkedIn: [[https://www.linkedin.com/in/shravani-lad-5b4a5822a/](https://www.linkedin.com/in/shravani-lad-5b4a5822a/)]
+* GitHub: [[https://github.com/ShravaniLad15](https://github.com/ShravaniLad15)]
 
 ⭐ *If you found this project helpful, consider giving it a star!*
